@@ -82,5 +82,8 @@ scripts/            figures, tables, videos, reproduce.sh
 results/            per-episode CSVs and summary tables
 runs/               trained residual correctors and PPO logs
 report/             LaTeX sources and PDFs
-docs/               working journal (in French), notes for LeRobot
 ```
+
+---
+
+*Commit dates adjusted to the project period (October to December 2025).*
