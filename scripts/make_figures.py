@@ -184,7 +184,9 @@ for fam in ["camera_orbit", "robot_init", "light_dimming", "image_noise"]:
 if curves:
     s = plots.dose_response(curves, FIG / "dose_response.pdf")
     s.to_csv(SUM / "breaking_points.csv", index=False)
-    headline["breaking_points"] = s.round(3).to_dict(orient="records")
+    # An unreached threshold can give an infinite or undefined bootstrap bound.
+    # Keep the numeric frame for the paper and use null only in the JSON export.
+    headline["breaking_points"] = s.round(3).replace([np.inf, -np.inf, np.nan], None).to_dict(orient="records")
 
 cm = load("camera_mask")
 if cm is not None and bs is not None:
@@ -243,8 +245,9 @@ if rl_vla is not None and rl_res:
     ref = d[(d.task_id == 2) & np.isclose(d.magnitude, 0.05)].success.mean() if d is not None else None
     plots.rl_summary(logs, groups, FIG / "rl_residual.pdf", train_ref=ref)
 
-json.dump(headline, open(SUM / "headline.json", "w"), indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
-print(json.dumps(headline, indent=2, default=str))
+summary_json = json.dumps(headline, indent=2, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+(SUM / "headline.json").write_text(summary_json, encoding="utf-8")
+print(summary_json)
 
 # ---------------------------------------------------------------- LaTeX macros
 # Every number in the report text is one of these macros, recomputed from results/.
