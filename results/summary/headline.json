@@ -42,7 +42,7 @@
       "w": 23.761,
       "x50_interp": 39.375,
       "x50_interp_lo": 15.0,
-      "x50_interp_hi": NaN,
+      "x50_interp_hi": null,
       "n_per_point": 50,
       "n_boot_valid": 300
     },
